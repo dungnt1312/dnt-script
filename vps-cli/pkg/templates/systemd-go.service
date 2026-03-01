@@ -1,0 +1,18 @@
+[Unit]
+Description=Go app for {{.Domain}}
+After=network.target
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+WorkingDirectory={{.Root}}
+ExecStart={{.Binary}}
+Restart=on-failure
+RestartSec=10
+StandardOutput=syslog
+StandardError=syslog
+SyslogIdentifier={{.ServiceName}}
+
+[Install]
+WantedBy=multi-user.target

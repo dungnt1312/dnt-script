@@ -1,0 +1,20 @@
+[Unit]
+Description=Node.js app for {{.Domain}}
+After=network.target
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+WorkingDirectory={{.Root}}
+ExecStart=/usr/bin/node {{.Entry}}
+Restart=on-failure
+RestartSec=10
+StandardOutput=syslog
+StandardError=syslog
+SyslogIdentifier={{.ServiceName}}
+Environment=NODE_ENV=production
+Environment=PORT={{.Port}}
+
+[Install]
+WantedBy=multi-user.target
